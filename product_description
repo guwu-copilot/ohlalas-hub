@@ -1,0 +1,45 @@
+Project Specification: Aura-Commerce Brand Hub (FBA Integrated)
+1. Project Vision & Identity
+Role: AI-Augmented Lead Architect.
+Objective: Build a high-performance D2C (Direct-to-Consumer) storefront for an Amazon FBA brand. The site focuses on speed (Lighthouse 100), SEO, and conversion via "Buy with Prime" and an integrated AI Concierge.
+2. Product Description & Business Rules
+Core Workflow: Users discover products -> Interact with Aura-Chat for specialized questions -> Convert via Amazon "Buy with Prime" or Internal Checkout.
+Aura-Chat Logic: The chat must be capable of "Function Calling." It can query product availability, compare specs, and trigger a "Product Card" UI in the chat stream.
+FBA Alignment: All product pages must feature a prominent "Buy with Prime" button and a "See on Amazon" fallback.
+Lead Capture: Proactive pop-ups or Chat-initiated flows to capture email/SMS in exchange for a discount code (to build the off-Amazon customer list).
+3. Technical Architecture (The Blueprint)
+The AI should follow these strict architectural standards:
+Framework: Next.js 15 (App Router) using React 19.
+Styling: Tailwind CSS (Utility-first, responsive, dark-mode ready).
+State Management: Zustand for lightweight global state (Cart, User, UI).
+AI Integration: Vercel AI SDK + OpenAI/Anthropic. Use Server-Sent Events (SSE) for streaming.
+Database/CMS: Headless approach (Sanity.io or Contentful) to manage product data.
+Component Pattern: Atomic Design (atoms, molecules, organisms). Favor Server Components for SEO and Client Components only for interactivity.
+4. Step-by-Step Implementation Guide for the AI Droid
+Step 1: Foundation & Core Layout
+Initialize Next.js 15 with TypeScript and Tailwind.
+Set up the folder structure: /components, /hooks, /lib, /store, and /app.
+Create a ThemeConfig using Tailwind variables to match the "Aura" brand identity (Modern, minimalist, high-contrast).
+Implement a Global Navigation bar with an integrated "Smart Search" that triggers the AI Chat.
+Step 2: Product Engine & FBA Components
+Define the Product Type/Interface (Name, SKU, AmazonASIN, Price, Description, Specs, Images).
+Build the ProductCard and ProductGallery components.
+Implement the "Buy with Prime" Widget (Mocked or using the Amazon SDK).
+Create an SEO-optimized Dynamic Route: /products/[slug].
+Step 3: Aura-Chat Integration (The Star Feature)
+Implement the Aura-Chat-UI overlay using Zustand to manage open/close states.
+Set up an API Route /api/chat that handles streaming responses.
+Function Calling Implementation:
+Define a tool get_product_details(sku).
+Define a tool add_to_cart(sku).
+Implement a "Custom Message Component" for the chat to render a UI Product Card inside the chat bubble when the AI recommends an item.
+Step 4: Checkout & Conversion Logic
+Build a slide-out MiniCart component.
+Integrate a "Discount Code" logic in the cart state.
+Add "Social Proof" section on the homepage (Amazon review slider).
+5. Coding Standards & Instructions for AI
+Type Safety: Use strict TypeScript. No any. Define Interfaces for all API responses.
+Performance: Use next/image for all product shots. Implement loading.tsx skeletons for all dynamic routes.
+Code Style: Clean, modular functions. Use the shadcn/ui pattern for accessible components.
+Error Handling: Implement Error Boundaries for the AI Chat window to ensure it doesn't crash the main site.
+Streaming: Ensure the AI chat uses the useChat hook from Vercel AI SDK to handle SSE and auto-scrolling.
